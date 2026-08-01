@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 610" width="100%" height="100%">
+  <defs>
+    <!-- Dark Mode Color Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#A855F7;#34D399;#38BDF8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#818CF8">
+        <animate attributeName="stop-color" values="#818CF8;#34D399;#38BDF8;#818CF8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#C084FC">
+        <animate attributeName="stop-color" values="#C084FC;#38BDF8;#A855F7;#C084FC" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="border-shimmer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.6)"/>
+      <stop offset="50%" stop-color="rgba(168, 85, 247, 0.6)"/>
+      <stop offset="100%" stop-color="rgba(52, 211, 153, 0.6)"/>
+    </linearGradient>
+
+    <radialGradient id="glow-purple" cx="20%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-cyan" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="subtle-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <clipPath id="left-panel-clip">
+      <rect x="35" y="35" width="420" height="540" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(-540px); }
+      100% { transform: translateY(540px); }
+    }
+
+    @keyframes typeText1 {
+      0%, 15% { opacity: 0; }
+      20%, 35% { opacity: 1; }
+      40%, 100% { opacity: 0; }
+    }
+    @keyframes typeText2 {
+      0%, 40% { opacity: 0; }
+      45%, 60% { opacity: 1; }
+      65%, 100% { opacity: 0; }
+    }
+    @keyframes typeText3 {
+      0%, 65% { opacity: 0; }
+      70%, 85% { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+
+    @keyframes seqFade {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .cursor { animation: blink 1s infinite; }
+    .scanline-anim { animation: scanline 8s linear infinite; }
+
+    .txt-title1 { animation: typeText1 12s infinite; }
+    .txt-title2 { animation: typeText2 12s infinite; }
+    .txt-title3 { animation: typeText3 12s infinite; }
+
+    .seq-1 { animation: seqFade 0.6s ease-out 0.2s forwards; opacity: 0; }
+    .seq-2 { animation: seqFade 0.6s ease-out 0.4s forwards; opacity: 0; }
+    .seq-3 { animation: seqFade 0.6s ease-out 0.6s forwards; opacity: 0; }
+    .seq-4 { animation: seqFade 0.6s ease-out 0.8s forwards; opacity: 0; }
+    .seq-5 { animation: seqFade 0.6s ease-out 1.0s forwards; opacity: 0; }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect width="1180" height="610" rx="20" fill="url(#bg-grad)"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="200" cy="150" r="280" fill="url(#glow-purple)" style="animation: pulseGlow 6s ease-in-out infinite;"/>
+  <circle cx="950" cy="450" r="300" fill="url(#glow-cyan)" style="animation: pulseGlow 8s ease-in-out infinite;"/>
+
+  <!-- ==================== LEFT SIDE: ASCII TERMINAL (38%) ==================== -->
+  <g id="left-panel">
+    <rect x="35" y="35" width="420" height="540" rx="16" fill="#0F172A" fill-opacity="0.7" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5"/>
+    <rect x="35" y="35" width="420" height="540" rx="16" fill="none" stroke="url(#border-shimmer)" stroke-width="1" opacity="0.4"/>
+
+    <!-- Left Header Bar -->
+    <rect x="35" y="35" width="420" height="40" rx="16" fill="#1E293B" fill-opacity="0.5"/>
+    <circle cx="60" cy="55" r="5.5" fill="#EF4444"/>
+    <circle cx="78" cy="55" r="5.5" fill="#F59E0B"/>
+    <circle cx="96" cy="55" r="5.5" fill="#10B981"/>
+    <text x="245" y="60" text-anchor="middle" fill="#94A3B8" class="font-mono" font-size="12" font-weight="600">shehroz-terminal.sh</text>
+
+    <!-- Scanline Effect -->
+    <g clip-path="url(#left-panel-clip)">
+      <line x1="35" y1="0" x2="455" y2="0" stroke="rgba(34, 211, 238, 0.15)" stroke-width="8" class="scanline-anim"/>
+    </g>
+
+    <!-- ASCII Banner -->
+    <g transform="translate(48, 110)">
+      <g fill="url(#accent-grad)" class="font-mono" font-size="9.5" font-weight="900" letter-spacing="0.5">
+        <text x="0" y="16">  ██████╗ ██╗  ██╗███████╗██╗  ██╗██████╗  ██████╗ ███████╗</text>
+        <text x="0" y="30"> ██╔════╝ ██║  ██║██╔════╝██║  ██║██╔══██╗██╔═══██╗╚══███╔╝</text>
+        <text x="0" y="44"> ███████╗ ███████║█████╗  ███████║██████╔╝██║   ██║  ███╔╝ </text>
+        <text x="0" y="58"> ╚════██║ ██╔══██║██╔══╝  ██╔══██║██╔══██╗██║   ██║ ███╔╝  </text>
+        <text x="0" y="72"> ███████║ ██║  ██║███████╗██║  ██║██║  ██║╚██████╔╝███████╗</text>
+        <text x="0" y="86"> ╚══════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝</text>
+      </g>
+
+      <g transform="translate(20, 115)">
+        <rect x="0" y="0" width="354" height="32" rx="8" fill="#1E293B" fill-opacity="0.8" stroke="rgba(34, 211, 238, 0.4)" stroke-width="1"/>
+        <text x="177" y="21" text-anchor="middle" fill="#22D3EE" class="font-mono" font-size="11" font-weight="700">⚡ DEVOPS &amp; CLOUD ARCHITECT ⚡</text>
+      </g>
+
+      <!-- Terminal System Specs -->
+      <g transform="translate(10, 170)" fill="#94A3B8" class="font-mono" font-size="11">
+        <text x="0" y="0"><tspan fill="#7C3AED">OS:</tspan> Ubuntu Linux / Arch</text>
+        <text x="0" y="20"><tspan fill="#22D3EE">SHELL:</tspan> zsh 5.9 (x86_64-pc-linux)</text>
+        <text x="0" y="40"><tspan fill="#10B981">CONTAINER:</tspan> Docker Engine v26.1</text>
+        <text x="0" y="60"><tspan fill="#F59E0B">CLOUD:</tspan> AWS (S3, EC2, IAM)</text>
+        <text x="0" y="80"><tspan fill="#EC4899">STATUS:</tspan> <tspan fill="#10B981">● ONLINE</tspan> (Building Infrastructure)</text>
+        <text x="0" y="105" fill="#38BDF8">shehroz223@dev-node:~$ <tspan class="cursor" fill="#22D3EE">█</tspan></text>
+      </g>
+    </g>
+
+    <!-- Bottom Left System Metrics Box -->
+    <g transform="translate(55, 480)">
+      <rect x="0" y="0" width="380" height="70" rx="10" fill="#1E293B" fill-opacity="0.4" stroke="rgba(255,255,255,0.05)"/>
+      <text x="15" y="24" fill="#94A3B8" class="font-mono" font-size="11">System Health</text>
+      <text x="365" y="24" text-anchor="end" fill="#10B981" class="font-mono" font-size="11" font-weight="bold">99.9% Uptime</text>
+      <rect x="15" y="35" width="350" height="6" rx="3" fill="#0F172A"/>
+      <rect x="15" y="35" width="280" height="6" rx="3" fill="url(#accent-grad)"/>
+      <text x="15" y="58" fill="#64748B" class="font-mono" font-size="10">Automating CI/CD Pipelines &amp; Cloud Workloads</text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT SIDE: MAIN TERMINAL (62%) ==================== -->
+  <g id="right-panel">
+    <rect x="485" y="35" width="660" height="540" rx="16" fill="#0F172A" fill-opacity="0.75" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5"/>
+    <rect x="485" y="35" width="660" height="540" rx="16" fill="none" stroke="url(#border-shimmer)" stroke-width="1" opacity="0.4"/>
+
+    <!-- Right Header Bar -->
+    <rect x="485" y="35" width="660" height="40" rx="16" fill="#1E293B" fill-opacity="0.6"/>
+    <circle cx="510" cy="55" r="5.5" fill="#EF4444"/>
+    <circle cx="528" cy="55" r="5.5" fill="#F59E0B"/>
+    <circle cx="546" cy="55" r="5.5" fill="#10B981"/>
+    <text x="815" y="60" text-anchor="middle" fill="#94A3B8" class="font-mono" font-size="12" font-weight="600">shehroz@bahria-uni:~ (zsh)</text>
+
+    <!-- Main Terminal Content -->
+    <g transform="translate(515, 105)">
+      
+      <!-- Greeting & Bold Name Header -->
+      <g class="seq-1">
+        <text x="0" y="0" fill="#F8FAFC" class="font-sans" font-size="28" font-weight="900" letter-spacing="-0.5">Hi 👋 I'm <tspan fill="url(#accent-grad)" font-weight="900">M SHEHROZ</tspan></text>
+      </g>
+
+      <!-- Animated Rotating Role Text -->
+      <g transform="translate(0, 36)" class="seq-2">
+        <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="15" font-weight="600">
+          &gt; <tspan fill="#F8FAFC">Role: </tspan>
+          <tspan fill="#22D3EE" class="txt-title1">DevOps &amp; Cloud Engineer</tspan>
+          <tspan fill="#10B981" class="txt-title2">Full Stack &amp; FastAPI Developer</tspan>
+          <tspan fill="#7C3AED" class="txt-title3">AI &amp; Data Science Developer</tspan>
+          <tspan fill="#38BDF8" class="cursor">_</tspan>
+        </text>
+      </g>
+
+      <!-- Quick Info Key-Values -->
+      <g transform="translate(0, 74)" class="seq-3" fill="#94A3B8" class="font-sans" font-size="13.5">
+        <g transform="translate(0, 0)">
+          <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="14">📍</text>
+          <text x="24" y="-1" font-weight="600" fill="#CBD5E1">Location:</text>
+          <text x="110" y="-1" fill="#F8FAFC">Lahore, Pakistan</text>
+        </g>
+        
+        <g transform="translate(0, 26)">
+          <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="14">🎓</text>
+          <text x="24" y="-1" font-weight="600" fill="#CBD5E1">Education:</text>
+          <text x="110" y="-1" fill="#F8FAFC">BS Information Technology @ Bahria University (2024–2027)</text>
+        </g>
+
+        <g transform="translate(0, 52)">
+          <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="14">🎯</text>
+          <text x="24" y="-1" font-weight="600" fill="#CBD5E1">Focus:</text>
+          <text x="110" y="-1" fill="#F8FAFC">CI/CD Pipelines, Docker, AWS S3 &amp; Linux Automation</text>
+        </g>
+
+        <g transform="translate(0, 78)">
+          <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="14">🚀</text>
+          <text x="24" y="-1" font-weight="600" fill="#CBD5E1">Building:</text>
+          <text x="110" y="-1" fill="#F8FAFC">Scalable Web Apps, RecSys AI &amp; Production Infrastructure</text>
+        </g>
+
+        <g transform="translate(0, 104)">
+          <text x="0" y="0" fill="#38BDF8" class="font-mono" font-size="14">✉️</text>
+          <text x="24" y="-1" font-weight="600" fill="#CBD5E1">Contact:</text>
+          <text x="110" y="-1" fill="#22D3EE" class="font-mono">shehrozsaeed2244@gmail.com</text>
+        </g>
+      </g>
+
+      <!-- Section Divider -->
+      <line x1="0" y1="204" x2="600" y2="204" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1"/>
+
+      <!-- Glowing Skill Pills Section -->
+      <g transform="translate(0, 224)" class="seq-4">
+        <text x="0" y="0" fill="#94A3B8" class="font-mono" font-size="12" font-weight="700" letter-spacing="1">⚡ CORE SKILLS &amp; TECHNOLOGIES</text>
+        
+        <g transform="translate(0, 14)">
+          <g transform="translate(0, 0)">
+            <rect width="82" height="28" rx="6" fill="#1E293B" stroke="rgba(124, 58, 237, 0.5)" stroke-width="1"/>
+            <text x="41" y="18" text-anchor="middle" fill="#A78BFA" class="font-mono" font-size="11.5" font-weight="600">Python</text>
+          </g>
+
+          <g transform="translate(90, 0)">
+            <rect width="72" height="28" rx="6" fill="#1E293B" stroke="rgba(34, 211, 238, 0.5)" stroke-width="1"/>
+            <text x="36" y="18" text-anchor="middle" fill="#67E8F9" class="font-mono" font-size="11.5" font-weight="600">Linux</text>
+          </g>
+
+          <g transform="translate(170, 0)">
+            <rect width="80" height="28" rx="6" fill="#1E293B" stroke="rgba(16, 185, 129, 0.5)" stroke-width="1"/>
+            <text x="40" y="18" text-anchor="middle" fill="#6EE7B7" class="font-mono" font-size="11.5" font-weight="600">Docker</text>
+          </g>
+
+          <g transform="translate(258, 0)">
+            <rect width="84" height="28" rx="6" fill="#1E293B" stroke="rgba(245, 158, 11, 0.5)" stroke-width="1"/>
+            <text x="42" y="18" text-anchor="middle" fill="#FCD34D" class="font-mono" font-size="11.5" font-weight="600">AWS S3</text>
+          </g>
+
+          <g transform="translate(350, 0)">
+            <rect width="80" height="28" rx="6" fill="#1E293B" stroke="rgba(16, 185, 129, 0.5)" stroke-width="1"/>
+            <text x="40" y="18" text-anchor="middle" fill="#6EE7B7" class="font-mono" font-size="11.5" font-weight="600">FastAPI</text>
+          </g>
+
+          <g transform="translate(438, 0)">
+            <rect width="72" height="28" rx="6" fill="#1E293B" stroke="rgba(236, 72, 153, 0.5)" stroke-width="1"/>
+            <text x="36" y="18" text-anchor="middle" fill="#F472B6" class="font-mono" font-size="11.5" font-weight="600">CI/CD</text>
+          </g>
+
+          <g transform="translate(0, 36)">
+            <rect width="76" height="28" rx="6" fill="#1E293B" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1"/>
+            <text x="38" y="18" text-anchor="middle" fill="#38BDF8" class="font-mono" font-size="11.5" font-weight="600">MySQL</text>
+          </g>
+
+          <g transform="translate(84, 36)">
+            <rect width="60" height="28" rx="6" fill="#1E293B" stroke="rgba(124, 58, 237, 0.5)" stroke-width="1"/>
+            <text x="30" y="18" text-anchor="middle" fill="#C084FC" class="font-mono" font-size="11.5" font-weight="600">C++</text>
+          </g>
+
+          <g transform="translate(152, 36)">
+            <rect width="90" height="28" rx="6" fill="#1E293B" stroke="rgba(245, 158, 11, 0.5)" stroke-width="1"/>
+            <text x="45" y="18" text-anchor="middle" fill="#FBBF24" class="font-mono" font-size="11.5" font-weight="600">Power BI</text>
+          </g>
+
+          <g transform="translate(250, 36)">
+            <rect width="56" height="28" rx="6" fill="#1E293B" stroke="rgba(239, 68, 68, 0.5)" stroke-width="1"/>
+            <text x="28" y="18" text-anchor="middle" fill="#F87171" class="font-mono" font-size="11.5" font-weight="600">Git</text>
+          </g>
+
+          <g transform="translate(314, 36)">
+            <rect width="140" height="28" rx="6" fill="#1E293B" stroke="rgba(34, 211, 238, 0.5)" stroke-width="1"/>
+            <text x="70" y="18" text-anchor="middle" fill="#22D3EE" class="font-mono" font-size="11.5" font-weight="600">AI RecSystems</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Minimal Social Icons Bar -->
+      <g transform="translate(0, 370)" class="seq-5">
+        <line x1="0" y1="0" x2="600" y2="0" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1"/>
+        
+        <g transform="translate(0, 18)">
+          <g transform="translate(0, 0)">
+            <rect width="135" height="32" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <path d="M18 8C12.477 8 8 12.477 8 18c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V27c0 .27.16.59.67.5C25.14 26.16 28 22.41 28 18c0-5.523-4.477-10-10-10z" fill="#F8FAFC" transform="scale(0.85) translate(4, 2)"/>
+            <text x="42" y="21" fill="#F8FAFC" class="font-sans" font-size="12" font-weight="600">@shehroz223</text>
+          </g>
+
+          <g transform="translate(150, 0)">
+            <rect width="125" height="32" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <rect x="14" y="14" width="4" height="12" fill="#38BDF8"/>
+            <circle cx="16" cy="10" r="2.5" fill="#38BDF8"/>
+            <path d="M21 14h4v1.8c.6-.9 1.8-2 3.5-2 3.7 0 4.5 2.4 4.5 5.6V26h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V26h-3.7V14z" fill="#38BDF8"/>
+            <text x="42" y="21" fill="#38BDF8" class="font-sans" font-size="12" font-weight="600">LinkedIn</text>
+          </g>
+
+          <g transform="translate(290, 0)">
+            <rect width="180" height="32" rx="8" fill="#1E293B" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1"/>
+            <text x="14" y="21" fill="#10B981" class="font-mono" font-size="12" font-weight="600">✉️ Get In Touch</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+  </g>
+</svg>
